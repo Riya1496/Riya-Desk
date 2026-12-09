@@ -5,7 +5,7 @@
 (function () {
   var GA_ID = 'G-FMJX23ERQ7';
   var CLARITY_ID = 'zeho4dpym1';     // Microsoft Clarity project
-  var KEY = 'rd-consent';            // 'granted' | 'denied'
+  var KEY = 'rd-consent-v2';         // 'granted' | 'denied'. v2 adds ad cookies, so earlier answers are asked again
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -27,7 +27,7 @@
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
-  function grant() { gtag('consent', 'update', { analytics_storage: 'granted' }); loadClarity(); try { window.clarity('consent'); } catch (e) {} }
+  function grant() { gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' }); loadClarity(); try { window.clarity('consent'); } catch (e) {} }
 
   /* Small helper other scripts call: window.rdTrack('event_name', { optional: 'params' }) */
   window.rdTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
@@ -49,7 +49,7 @@
       '.rd-cookie button.ok{background:#f1e2c4;color:#17120e;border-color:#f1e2c4}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var box = document.createElement('div'); box.className = 'rd-cookie'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>I use analytics cookies to see which parts of this site are useful. Nothing is sold or used for ads. OK to turn them on?</p>' +
+    box.innerHTML = '<p>I use cookies to see which parts of this site are useful and to measure whether my Google ads bring in enquiries. Your data is never sold. OK to turn them on?</p>' +
       '<div><button type="button" class="ok">Accept</button><button type="button" class="no">Decline</button></div>';
     box.querySelector('.ok').onclick = function () { setChoice('granted'); grant(); box.remove(); };
     box.querySelector('.no').onclick = function () { setChoice('denied'); box.remove(); };
